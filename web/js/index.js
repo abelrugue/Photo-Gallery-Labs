@@ -41,6 +41,9 @@ function main() {
     let gallery = galleryRenderer.asCardGallery(photos);
     container.appendChild(gallery);
 
+
+
+
 }
 
 document.addEventListener("DOMContentLoaded", main);
