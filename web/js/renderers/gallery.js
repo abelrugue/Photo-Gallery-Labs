@@ -17,7 +17,7 @@ const galleryRenderer = {
             counter += 1;
 
             if (counter % 3 === 0) {
-                row = parseHTML('<div class="row"></div>');
+                row = parseHTML('<div class="row mt-3"></div>');
                 galleryContainer.appendChild(row);
             }
         }
