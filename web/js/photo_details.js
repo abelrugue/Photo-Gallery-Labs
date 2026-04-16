@@ -6,7 +6,8 @@ import { photosAPI_auto } from '/js/api/_photos.js'
 import { messageRenderer } from '/js/renderers/messages.js';
 
 let urlParams = new URLSearchParams(window.location.search);
-let photoId = urlParams.get("photoId")
+let photoId = urlParams.get("photoId");
+
 
 
 async function main() {
@@ -15,6 +16,27 @@ async function main() {
     } else {
         loadPhotoDetails();
     }
+    let deleteBtn = document.querySelector("#button-delete");
+    deleteBtn.onclick = handleDelete;
+
+    let editBtn = document.querySelector("#button-edit");
+    editBtn.onclick = handleEdit;
+}
+
+async function handleDelete(event) {
+    let answer = confirm("Estás seguro de borrar la foto?")
+    if (answer) {
+        try {
+            await photosAPI_auto.delete(photoId);
+            window.location.href = "index.html";
+        } catch (err) {
+            messageRenderer.showErrorMessage(err);
+        }
+    }
+}
+
+async function handleEdit(event) {
+    window.location.href = "edit_photo.html?photoId=" + photoId;
 }
 
 async function loadPhotoDetails() {
