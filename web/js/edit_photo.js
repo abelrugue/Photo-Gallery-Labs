@@ -46,6 +46,7 @@ async function handleSubmitPhoto(event) {
         // Añadir el userId, que no lo pide el formulario, pero debe estar en BBDD
         formData.append("userId", 1);
 
+
         try {
             let resp = await photosAPI_auto.create(formData);
             let newId = resp.lastId;
@@ -57,8 +58,7 @@ async function handleSubmitPhoto(event) {
 
     }else{
         formData.append("userId", currentPhoto.userId);
-        console.log()
-        formData.append("date", '2015-05-01 12:23:11');
+        formData.append("date", currentPhoto.date);
 
         try {
             await photosAPI_auto.update(formData, photoId);
