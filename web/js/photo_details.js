@@ -5,6 +5,8 @@ import { photoRenderer } from "/js/renderers/photos.js";
 import { photosAPI_auto } from '/js/api/_photos.js'
 import { messageRenderer } from '/js/renderers/messages.js';
 
+import { sessionManager } from "/js/utils/session.js";
+
 let urlParams = new URLSearchParams(window.location.search);
 let photoId = urlParams.get("photoId");
 
@@ -21,6 +23,15 @@ async function main() {
 
     let editBtn = document.querySelector("#button-edit");
     editBtn.onclick = handleEdit;
+
+    hideActionsColumn();
+}
+
+function hideActionsColumn() {
+    let actions_col = document.getElementById("actions-col");
+    if (!sessionManager.isLogged()) {
+        actions_col.style.display = "none";
+    }
 }
 
 async function handleDelete(event) {

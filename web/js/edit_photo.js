@@ -3,6 +3,8 @@
 import { messageRenderer } from '/js/renderers/messages.js';
 import { photosAPI_auto } from '/js/api/_photos.js'
 
+import { sessionManager } from "/js/utils/session.js";
+
 let urlParams = new URLSearchParams(window.location.search);
 let photoId = urlParams.get("photoId");
 let currentPhoto = null;
@@ -44,7 +46,7 @@ async function handleSubmitPhoto(event) {
 
     if (currentPhoto === null) {
         // Añadir el userId, que no lo pide el formulario, pero debe estar en BBDD
-        formData.append("userId", 1);
+        formData.append("userId", sessionManager.getLoggedId());
 
 
         try {

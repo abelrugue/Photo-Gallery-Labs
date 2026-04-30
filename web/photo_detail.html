@@ -14,6 +14,7 @@
     <script src="/js/libs/bootstrap.min.js"></script>
     <script src="/js/libs/axios.min.js"></script>
     <script src="/js/photo_details.js" type="module"></script>
+    <script src="/js/header.js" type="module"></script>
 </head>
 
 <body class="dark">
@@ -23,33 +24,31 @@
 
         <div id="error"></div>
         <div class="row text-center">
-            <div class="col-md-9" id="photo-details-column">
-
-
-
+            <div class="col-md" id="photo-details-column">
 
             </div>
 
-            <div class="col-md-3">
-                <div>
+            <div class="col-md-3" id="actions-col">
+
+                <p>
                     <button id="button-edit" class="btn btn-primary">Edit this photo</button>
                     <button id="button-delete" class="btn btn-danger">Delete this photo</button>
+                </p>
+                <form>
+                    <div class="form-group">
+                        <label for="rating-input">Rate this photo:</label>
+                        <select id="rating-input" name="rating" class="form-control">
+                            <option value="1">*</option>
+                            <option value="2">**</option>
+                            <option value="3">***</option>
+                            <option value="4">****</option>
+                            <option value="5">*****</option>
+                        </select>
+                        <button type="submit" class="btn btn-success">Rate</button>
+                    </div>
+                </form>
 
-                    <form>
-                        <div class="form-group">
-                            <label for="rating-input">Rate this photo:</label>
-                            <select id="rating-input" name="rating" class="form-control">
-                                <option value="1">*</option>
-                                <option value="2">**</option>
-                                <option value="3">***</option>
-                                <option value="4">****</option>
-                                <option value="5">*****</option>
-                            </select>
-                            <button type="submit" class="btn btn-success">Rate</button>
-                        </div>
-                    </form>
 
-                </div>
 
             </div>
         </div>

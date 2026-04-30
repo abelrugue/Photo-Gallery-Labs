@@ -16,7 +16,7 @@
         <div class="container">
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
                 <div class="container-fluid">
-                    <a class="navbar-brand" href="#">Navigation index</a>
+                    <a class="navbar-brand" id="navbar-title" href="#"></a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
@@ -25,18 +25,18 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                             <li class="nav-item">
-                                <a class="nav-link" href="index.html">Recent photos</a>
+                                <a class="nav-link" href="index.html" id="navbar-recent">Recent photos</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="register.html">Register</a>
+                                <a class="nav-link" href="edit_photo.html" id="navbar-create">Upload photo</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="edit_photo.html">Upload photo</a>
+                                <a class="nav-link" href="register.html" id="navbar-register">Register</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="login.html">Login</a>
+                                <a class="nav-link" href="login.html" id="navbar-login">Login</a>
                             </li>
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown" id="navbar-trending">
                                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
                                     Trending photos
@@ -48,7 +48,9 @@
                                             photos</a></li>
                                 </ul>
                             </li>
-
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" id="navbar-logout">Logout</a>
+                            </li>
                         </ul>
                     </div>
                 </div>
